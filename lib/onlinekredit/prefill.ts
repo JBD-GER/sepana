@@ -15,7 +15,7 @@ export type OnlinekreditPrefill = {
 export function startOnlinekreditApplication(data: OnlinekreditPrefill) {
   // If storage is unavailable, keep the form and let the customer retry.
   window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, at: Date.now(), data }))
-  window.location.assign("/onlinekredit#onlinekredit-wizard")
+  window.location.assign("/onlinekredit?fortsetzen=1#onlinekredit-wizard")
 }
 
 export function readOnlinekreditPrefill(): OnlinekreditPrefill | null {

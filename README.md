@@ -1,3 +1,17 @@
+# SEPANA
+
+Beratungswebsite für Baufinanzierung und Privatkredit in der Region Hannover. Einstiegspunkte sind die Startseite, die beiden Themenseiten und das gemeinsame Kontaktformular unter `/kontakt`.
+
+## Lokaler Betrieb
+
+`npm ci`, anschließend `npm run dev`. Das Formular legt Einträge im privaten, von Git ausgeschlossenen Verzeichnis `.formulareintraege/` ab. `npm run test:beratung` verwendet ein temporäres Verzeichnis. Ein selbst betriebener Produktionsserver benötigt ein persistentes, nicht öffentliches Verzeichnis in `FORM_ENTRIES_DIR`.
+
+## Produktion auf Vercel
+
+Das Formular verwendet die serverseitige Supabase-Anbindung des SEPANA-Projekts (`NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`). Neue Anfragen erscheinen in der bestehenden Tabelle `webhook_leads` mit der Quelle `sepana_beratung`. Finanzierungsart, Kontaktangaben, Nachricht und Datenschutzbestätigung werden gespeichert. Die Bestätigung im Browser erscheint nach erfolgreicher Speicherung. Wiederholungen mit identischem Anfrageschlüssel werden abgeglichen. Der Beratungseingang verschickt keine automatischen E-Mails und leitet keine Kreditanträge an Banken weiter.
+
+Kunden- und Beraterportal sowie bestehende Antragslinks und Hintergrundprozesse laufen im selben Projekt weiter.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

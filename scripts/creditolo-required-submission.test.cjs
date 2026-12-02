@@ -46,7 +46,7 @@ test("handoff preserves term and personal data in this tab, without putting pers
   try {
     const input = {purpose:normalizeCreditPurpose("autokredit"),loanAmount:5000,termMonths:48,primary:application().primary}
     startOnlinekreditApplication(input)
-    assert.equal(target,"/onlinekredit#onlinekredit-wizard")
+    assert.equal(target,"/onlinekredit?fortsetzen=1#onlinekredit-wizard")
     assert.deepEqual(readOnlinekreditPrefill(),input)
     assert.equal(input.purpose,"auto")
     assert.equal(JSON.stringify(readOnlinekreditPrefill()).includes("schufaConsent"),false)

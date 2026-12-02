@@ -107,7 +107,7 @@ export const RATGEBER_TOPICS: RatgeberTopic[] = [
     seoDescription:
       "Unterkategorie Hauskauf im SEPANA Ratgeber mit eigenen Beitraegen zu Finanzierung, Budget, Unterlagen und typischen Fehlern.",
     sortOrder: 1,
-    heroImagePath: "/familie_haus.jpg",
+    heroImagePath: null,
     heroImageAlt: "Hauskauf im SEPANA Ratgeber",
   },
   {
@@ -122,7 +122,7 @@ export const RATGEBER_TOPICS: RatgeberTopic[] = [
     seoDescription:
       "Unterkategorie Wohnungskauf im SEPANA Ratgeber mit eigenen Beitraegen zu Finanzierung, Hausgeld, Ruecklagen und Objektpruefung.",
     sortOrder: 2,
-    heroImagePath: "/familie_kueche.jpg",
+    heroImagePath: null,
     heroImageAlt: "Wohnungskauf im SEPANA Ratgeber",
   },
   {
@@ -137,7 +137,7 @@ export const RATGEBER_TOPICS: RatgeberTopic[] = [
     seoDescription:
       "Unterkategorie Anschlussfinanzierung im SEPANA Ratgeber mit eigenen Beitraegen zu Restschuld, Forward-Darlehen und Zinsstrategie.",
     sortOrder: 3,
-    heroImagePath: "/familie_kueche.jpg",
+    heroImagePath: null,
     heroImageAlt: "Anschlussfinanzierung im SEPANA Ratgeber",
   },
   {
@@ -152,7 +152,7 @@ export const RATGEBER_TOPICS: RatgeberTopic[] = [
     seoDescription:
       "Unterkategorie Eigenkapital im SEPANA Ratgeber mit eigenen Beitraegen zu Reserve, Nebenkosten und Finanzierungsspielraum.",
     sortOrder: 4,
-    heroImagePath: "/familie_umzug.jpg",
+    heroImagePath: null,
     heroImageAlt: "Eigenkapital im SEPANA Ratgeber",
   },
   {
@@ -167,7 +167,7 @@ export const RATGEBER_TOPICS: RatgeberTopic[] = [
     seoDescription:
       "Unterkategorie Nebenkosten im SEPANA Ratgeber mit eigenen Beitraegen zu Grunderwerbsteuer, Notar, Makler und Liquiditaetsplanung.",
     sortOrder: 5,
-    heroImagePath: "/familie_haus.jpg",
+    heroImagePath: null,
     heroImageAlt: "Nebenkosten im SEPANA Ratgeber",
   },
   {
@@ -182,7 +182,7 @@ export const RATGEBER_TOPICS: RatgeberTopic[] = [
     seoDescription:
       "Unterkategorie Umschuldung im SEPANA Ratgeber mit eigenen Beitraegen zu Kreditbuendelung, Restschuld und neuer Rate.",
     sortOrder: 1,
-    heroImagePath: "/happy_family.jpg",
+    heroImagePath: null,
     heroImageAlt: "Umschuldung im SEPANA Ratgeber",
   },
   {
@@ -197,7 +197,7 @@ export const RATGEBER_TOPICS: RatgeberTopic[] = [
     seoDescription:
       "Unterkategorie Bonität im SEPANA Ratgeber mit eigenen Beitraegen zu Einkommen, SCHUFA und besser vorbereiteten Kreditanfragen.",
     sortOrder: 2,
-    heroImagePath: "/familie_umzug.jpg",
+    heroImagePath: null,
     heroImageAlt: "Bonität im SEPANA Ratgeber",
   },
   {
@@ -212,7 +212,7 @@ export const RATGEBER_TOPICS: RatgeberTopic[] = [
     seoDescription:
       "Unterkategorie Zinsen im SEPANA Ratgeber mit eigenen Beitraegen zu Effektivzins, Rate, Laufzeit und Gesamtkosten.",
     sortOrder: 3,
-    heroImagePath: "/happy_family.jpg",
+    heroImagePath: null,
     heroImageAlt: "Zinsen im SEPANA Ratgeber",
   },
   {
@@ -227,7 +227,7 @@ export const RATGEBER_TOPICS: RatgeberTopic[] = [
     seoDescription:
       "Unterkategorie Voraussetzungen im SEPANA Ratgeber mit eigenen Beitraegen zu Einkommen, Unterlagen und Kreditpruefung.",
     sortOrder: 4,
-    heroImagePath: "/familie_umzug.jpg",
+    heroImagePath: null,
     heroImageAlt: "Voraussetzungen im SEPANA Ratgeber",
   },
   {
@@ -242,7 +242,7 @@ export const RATGEBER_TOPICS: RatgeberTopic[] = [
     seoDescription:
       "Unterkategorie Verwendungszwecke im SEPANA Ratgeber mit eigenen Beitraegen zu Anschaffungen, Umschuldung und freier Verwendung.",
     sortOrder: 5,
-    heroImagePath: "/happy_family.jpg",
+    heroImagePath: null,
     heroImageAlt: "Verwendungszwecke im SEPANA Ratgeber",
   },
 ]

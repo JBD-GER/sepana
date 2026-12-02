@@ -35,8 +35,10 @@ yarn-error.log*
 
 # vercel
 .vercel
-/supabase/.temp
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Private Formulareinträge bei lokaler Entwicklung
+/.formulareintraege/

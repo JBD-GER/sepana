@@ -1,12 +1,12 @@
 {
   "name": "SEPANA",
   "short_name": "SEPANA",
-  "description": "SEPANA verbindet Online-Kreditvergleich mit persönlicher Live-Beratung – für Baufinanzierung und Privatkredit, klar strukturiert und effizient bis zur Bankeinreichung.",
+  "description": "Baufinanzierung und Privatkredit in der Region Hannover.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#07183d",
+  "theme_color": "#101e41",
   "lang": "de-DE",
   "icons": [
     {

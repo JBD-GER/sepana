@@ -962,7 +962,7 @@ export default function SeoArticleEditor({ dbReady, categories, topics, articles
                       setDraft((current) => ({ ...current, heroImagePath: event.target.value || null }))
                     }
                     className={inputBase}
-                    placeholder="ratgeber/slug/datei.jpg oder /familie_haus.jpg"
+                    placeholder="ratgeber/slug/datei.jpg"
                   />
                 </div>
                 <div className="grid gap-2">
