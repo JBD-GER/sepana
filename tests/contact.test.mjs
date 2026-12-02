@@ -109,38 +109,3 @@ test("Das Kontaktformular speichert Einträge privat und bestätigt nur gespeich
     assert.equal((await submit(personal, randomUUID(), headers)).status, 429)
   })
 })
-
-test("Der Vercel-Server speichert Beratungsanfragen im vorhandenen Lead-Eingang", async t => {
-  const values = { VERCEL: "1", NEXT_PUBLIC_SUPABASE_URL: "https://example.invalid", SUPABASE_SERVICE_ROLE_KEY: "test-key" }
-  const old = Object.fromEntries(Object.keys(values).map(key => [key, process.env[key]]))
-  Object.assign(process.env, values)
-  t.after(() => {
-    for (const [key, value] of Object.entries(old)) {
-      if (value === undefined) delete process.env[key]
-      else process.env[key] = value
-    }
-  })
-  let record
-  t.mock.method(globalThis, "fetch", async (url, options) => {
-    assert.equal(url.pathname, "/rest/v1/webhook_leads")
-    assert.equal(options.headers.Authorization, "Bearer test-key")
-    if (options.method === "POST") {
-      if (record) return new Response(null, { status: 409 })
-      record = JSON.parse(options.body)
-      return new Response(null, { status: 201 })
-    }
-    assert.equal(url.searchParams.get("id"), "eq." + record.id)
-    return Response.json([{ fingerprint: record.additional.fingerprint }])
-  })
-  const id = randomUUID()
-  assert.equal((await submit(personal, id)).status, 200)
-  assert.equal(record.id, id)
-  assert.equal(record.source, "sepana_beratung")
-  assert.equal(record.notes, fields.message)
-  assert.equal(record.lead_case_type, "konsum")
-  assert.equal(record.additional.privacyAccepted, true)
-  assert.equal((await submit(personal, id)).status, 200)
-  assert.equal((await submit({ ...personal, product: "Baufinanzierung" }, id)).status, 409)
-  globalThis.fetch.mock.mockImplementation(async () => new Response(null, { status: 503 }))
-  assert.equal((await submit(personal)).status, 503)
-})

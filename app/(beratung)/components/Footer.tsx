@@ -10,7 +10,6 @@ export default function Footer() {
         </div>
         <nav aria-label="Fußnavigation">
           <Link href="/kontakt">Kontakt</Link>
-          <Link href="/login">Kundenlogin</Link>
           <Link href="/impressum">Impressum</Link>
           <Link href="/datenschutz">Datenschutz</Link>
           <Link href="/agb">AGB</Link>

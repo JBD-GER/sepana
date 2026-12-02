@@ -8,7 +8,7 @@ Beratungswebsite für Baufinanzierung und Privatkredit in der Region Hannover. E
 
 ## Produktion auf Vercel
 
-Das Formular verwendet die serverseitige Supabase-Anbindung des SEPANA-Projekts (`NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`). Neue Anfragen erscheinen in der bestehenden Tabelle `webhook_leads` mit der Quelle `sepana_beratung`. Finanzierungsart, Kontaktangaben, Nachricht und Datenschutzbestätigung werden gespeichert. Die Bestätigung im Browser erscheint nach erfolgreicher Speicherung. Wiederholungen mit identischem Anfrageschlüssel werden abgeglichen. Der Beratungseingang verschickt keine automatischen E-Mails und leitet keine Kreditanträge an Banken weiter.
+Die Produktion nutzt den privaten, ausschließlich mit der Produktionsumgebung verbundenen Vercel-Blob-Speicher `sepana-beratungsanfragen` in Frankfurt. Berechtigte Teammitglieder finden Einträge im Vercel-Dashboard unter Storage → sepana-beratungsanfragen → Browser → anfragen. Jede JSON-Datei enthält Eingangszeit, Thema, Kontaktdaten und Datenschutzbestätigung. Die Bestätigung im Browser erscheint nach erfolgreicher Speicherung. Wiederholungen mit identischem Anfrageschlüssel werden abgeglichen. Der Beratungseingang verschickt keine automatischen E-Mails und leitet keine Kreditanträge an Banken weiter.
 
 Kunden- und Beraterportal sowie bestehende Antragslinks und Hintergrundprozesse laufen im selben Projekt weiter.
 

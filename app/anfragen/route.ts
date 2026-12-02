@@ -87,40 +87,28 @@ async function saveEntry(id: string, entry: Entry) {
   return Response.json({ ok: true })
 }
 
-async function saveWebsiteLead(id: string, entry: Entry) {
-  const site = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY
-  if (!site || !key) throw new Error("Missing database configuration")
-
-  const endpoint = new URL("/rest/v1/webhook_leads", site)
-  const headers = { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" }
-  const fingerprint = createHash("sha256").update(JSON.stringify(entry)).digest("hex")
-  const [firstName, ...lastName] = String(entry.fields.name).split(/\s+/)
-  const source = "sepana_beratung"
-  const row = {
-    id,
-    source,
-    external_lead_id: Number.parseInt(id.replaceAll("-", "").slice(0, 13), 16),
-    source_created_at: new Date().toISOString(),
-    product_name: entry.product,
-    lead_case_type: entry.product === "Privatkredit" ? "konsum" : "baufi",
-    first_name: firstName,
-    last_name: lastName.join(" ") || null,
-    email: entry.fields.email,
-    phone: entry.fields.phone || null,
-    notes: entry.fields.message || null,
-    additional: { origin: "website", page: entry.page, privacyAccepted: true, fingerprint },
+async function savePrivateBlob(id: string, entry: Entry) {
+  const { get, put } = await import("@vercel/blob")
+  const pathname = `anfragen/${id}.json`
+  const record = { id, receivedAt: new Date().toISOString(), ...entry }
+  try {
+    await put(pathname, JSON.stringify(record, null, 2), {
+      access: "private",
+      addRandomSuffix: false,
+      allowOverwrite: false,
+      contentType: "application/json",
+    })
+  } catch (error) {
+    // A previous or concurrent attempt may have completed the same write.
+    const existing = await get(pathname, { access: "private", useCache: false })
+    if (!existing?.stream) throw error
+    const saved = await new Response(existing.stream).json()
+    if (saved.id !== id || saved.product !== entry.product || saved.page !== entry.page ||
+        JSON.stringify(saved.fields) !== JSON.stringify(entry.fields)) {
+      return fail("Diese Anfrage wurde bereits mit anderen Angaben gespeichert.", 409)
+    }
   }
-  const saved = await fetch(endpoint, { method: "POST", headers, body: JSON.stringify(row), cache: "no-store" })
-  if (saved.ok) return Response.json({ ok: true })
-  if (saved.status !== 409) throw new Error("Could not save inquiry")
-
-  endpoint.search = new URLSearchParams({ id: "eq." + id, source: "eq." + source, select: "additional->>fingerprint" }).toString()
-  const previous = await fetch(endpoint, { headers, cache: "no-store" })
-  if (!previous.ok) throw new Error("Could not verify inquiry")
-  const rows = await previous.json()
-  if (rows[0]?.fingerprint === fingerprint) return Response.json({ ok: true })
-  return fail("Diese Anfrage wurde bereits mit anderen Angaben gespeichert.", 409)
+  return Response.json({ ok: true })
 }
 
 export async function POST(request: Request) {
@@ -169,7 +157,7 @@ export async function POST(request: Request) {
   rateLimits.set(bucket, limit)
 
   try {
-    return process.env.VERCEL === "1" ? await saveWebsiteLead(id, entry) : await saveEntry(id, entry)
+    return process.env.VERCEL === "1" ? await savePrivateBlob(id, entry) : await saveEntry(id, entry)
   } catch {
     return fail("Die Anfrage konnte nicht gespeichert werden. Bitte versuchen Sie es erneut oder schreiben Sie an info@sepana.de.", 503)
   }

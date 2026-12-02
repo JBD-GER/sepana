@@ -38,6 +38,11 @@ function isAllowedNext(r: Role, nextPath: string) {
 }
 
 export async function proxy(req: NextRequest) {
+  const { pathname, search } = req.nextUrl
+  // Public advice and inquiry storage work independently of portal authentication.
+  if (["/", "/baufinanzierung", "/privatkredit", "/kontakt", "/anfragen", "/impressum", "/datenschutz", "/agb", "/og.png"].includes(pathname) || pathname.startsWith("/fonts/")) {
+    return NextResponse.next()
+  }
   const res = NextResponse.next()
 
   const supabase = createServerClient(
@@ -57,7 +62,6 @@ export async function proxy(req: NextRequest) {
     }
   )
 
-  const { pathname, search } = req.nextUrl
 
   // ✅ robust: liest die Session aus den Cookies (wenn vorhanden)
   const { data: { user } } = await supabase.auth.getUser()

@@ -87,7 +87,7 @@ export function DatenschutzContent() {
 
       <Section title="4. Empfänger und Dienstleister">
         <p>
-          Die Website wird bei Vercel betrieben. Nach dem Absenden wird Ihre Anfrage in der von SEPANA genutzten Datenbank bei Supabase gespeichert. Unser Team nutzt die Angaben, um Ihre Anfrage zu bearbeiten und Sie zu kontaktieren.
+          Die Website wird bei Vercel betrieben. Nach dem Absenden wird Ihre Anfrage in einem privaten Speicherbereich bei Vercel in Frankfurt am Main gespeichert. Unser Team nutzt die Angaben, um Ihre Anfrage zu bearbeiten und Sie zu kontaktieren.
         </p>
       </Section>
 
