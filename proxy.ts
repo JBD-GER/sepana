@@ -26,7 +26,7 @@ function roleHome(r: Role) {
 }
 
 function isAllowedNext(r: Role, nextPath: string) {
-  if (!nextPath || !nextPath.startsWith('/')) return false
+  if (!nextPath || !isProtectedPath(nextPath.split(/[?#]/)[0]) || nextPath.includes('\\')) return false
   if (nextPath.startsWith('/login')) return false
 
   if (hasPrefixSegment(nextPath, '/admin')) return r === 'admin'
@@ -37,11 +37,28 @@ function isAllowedNext(r: Role, nextPath: string) {
   return true
 }
 
+const publicPages = new Set(["/", "/baufinanzierung", "/privatkredit", "/kontakt", "/impressum", "/datenschutz", "/agb", "/passwort-vergessen", "/portal-datenschutz"])
+const casePages = ["/onlinekredit", "/kredit-ohne-schufa/antrag", "/kreditanfrage/antrag", "/finanzanalyse/aktivieren", "/live", "/signatur", "/baufinanzierung/auswahl", "/privatkredit/live"]
+
 export async function proxy(req: NextRequest) {
-  const { pathname, search } = req.nextUrl
-  // Public advice and inquiry storage work independently of portal authentication.
-  if (["/", "/baufinanzierung", "/privatkredit", "/kontakt", "/anfragen", "/impressum", "/datenschutz", "/agb", "/og.png"].includes(pathname) || pathname.startsWith("/fonts/")) {
+  const { pathname } = req.nextUrl
+  if (publicPages.has(pathname) || pathname === "/anfragen" ||
+      ["/fonts", "/bilder", "/.well-known", "/_next"].some(base => hasPrefixSegment(pathname, base)) ||
+      /^\/[^/]+\.(?:avif|webp|png|jpe?g|svg|ico|mjs|woff2?|ttf|css|js|pdf|xml|txt|webmanifest)$/i.test(pathname)) {
     return NextResponse.next()
+  }
+  const portal = isProtectedPath(pathname)
+  const authRoute = hasPrefixSegment(pathname, "/auth") || pathname === "/einladung" || pathname === "/login"
+  const api = hasPrefixSegment(pathname, "/api")
+  const casePage = casePages.some(base => hasPrefixSegment(pathname, base))
+  // Only current pages and authenticated portal routes are publicly navigable.
+  // Discard legacy query parameters, which can include personal case references.
+  if (!portal && !authRoute && !api && !casePage && (req.method === "GET" || req.method === "HEAD")) {
+    return NextResponse.redirect(new URL("/", req.url), 308)
+  }
+  // Case links may be reopened from within an authenticated portal.
+  if ((portal || casePage) && !req.cookies.getAll().some(cookie => cookie.name.startsWith("sb-"))) {
+    return NextResponse.redirect(new URL("/", req.url), 307)
   }
   const res = NextResponse.next()
 
@@ -66,12 +83,8 @@ export async function proxy(req: NextRequest) {
   // ✅ robust: liest die Session aus den Cookies (wenn vorhanden)
   const { data: { user } } = await supabase.auth.getUser()
 
-  // not logged in -> protected -> /login?next=...
-  if (!user && isProtectedPath(pathname)) {
-    const url = req.nextUrl.clone()
-    url.pathname = '/login'
-    url.searchParams.set('next', pathname + search)
-    return NextResponse.redirect(url)
+  if (!user && (portal || casePage)) {
+    return NextResponse.redirect(new URL("/", req.url), 307)
   }
 
   if (user) {
