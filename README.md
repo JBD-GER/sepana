@@ -10,7 +10,7 @@ Beratungswebsite für Baufinanzierung und Privatkredit in der Region Hannover. E
 
 Die Produktion nutzt den privaten, ausschließlich mit der Produktionsumgebung verbundenen Vercel-Blob-Speicher `sepana-beratungsanfragen` in Frankfurt. Berechtigte Teammitglieder finden Einträge im Vercel-Dashboard unter Storage → sepana-beratungsanfragen → Browser → anfragen. Jede JSON-Datei enthält Eingangszeit, Thema, Kontaktdaten und Datenschutzbestätigung. Die Bestätigung im Browser erscheint nach erfolgreicher Speicherung. Wiederholungen mit identischem Anfrageschlüssel werden abgeglichen. Der Beratungseingang verschickt keine automatischen E-Mails und leitet keine Kreditanträge an Banken weiter.
 
-Der Login für bestehende Konten steht im Kopfbereich. Die Website bietet keine Selbstregistrierung. Frühere öffentliche Seiten führen zur Startseite. Fallbezogene Portalansichten setzen eine bestehende Sitzung voraus. Die Beratungswebsite und ihr Formular arbeiten unabhängig vom Anmeldedienst.
+Der Link im Kopfbereich führt zur statischen Offline-Ansicht `/login` mit deaktivierten Feldern. Sie erfasst keine Zugangsdaten. Die ehemaligen Seiten für Selbstregistrierung und Passwortwiederherstellung führen zur Startseite. Frühere öffentliche Seiten führen zur Startseite. Fallbezogene Portalansichten setzen eine bestehende Sitzung voraus. Die Beratungswebsite und ihr Formular arbeiten unabhängig vom Anmeldedienst.
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 

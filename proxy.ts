@@ -25,19 +25,7 @@ function roleHome(r: Role) {
   return '/app'
 }
 
-function isAllowedNext(r: Role, nextPath: string) {
-  if (!nextPath || !isProtectedPath(nextPath.split(/[?#]/)[0]) || nextPath.includes('\\')) return false
-  if (nextPath.startsWith('/login')) return false
-
-  if (hasPrefixSegment(nextPath, '/admin')) return r === 'admin'
-  if (hasPrefixSegment(nextPath, '/advisor')) return r === 'advisor' || r === 'admin'
-  if (hasPrefixSegment(nextPath, '/tippgeber')) return r === 'tipgeber' || r === 'admin'
-  if (hasPrefixSegment(nextPath, '/versicherung')) return r === 'insurance' || r === 'admin'
-  if (hasPrefixSegment(nextPath, '/app')) return r === 'customer'
-  return true
-}
-
-const publicPages = new Set(["/", "/baufinanzierung", "/privatkredit", "/kontakt", "/impressum", "/datenschutz", "/agb", "/passwort-vergessen", "/portal-datenschutz"])
+const publicPages = new Set(["/", "/baufinanzierung", "/privatkredit", "/kontakt", "/impressum", "/datenschutz", "/agb", "/login", "/portal-datenschutz"])
 const casePages = ["/onlinekredit", "/kredit-ohne-schufa/antrag", "/kreditanfrage/antrag", "/finanzanalyse/aktivieren", "/live", "/signatur", "/baufinanzierung/auswahl", "/privatkredit/live"]
 
 export async function proxy(req: NextRequest) {
@@ -48,12 +36,11 @@ export async function proxy(req: NextRequest) {
     return NextResponse.next()
   }
   const portal = isProtectedPath(pathname)
-  const authRoute = hasPrefixSegment(pathname, "/auth") || pathname === "/einladung" || pathname === "/login"
   const api = hasPrefixSegment(pathname, "/api")
   const casePage = casePages.some(base => hasPrefixSegment(pathname, base))
   // Only current pages and authenticated portal routes are publicly navigable.
   // Discard legacy query parameters, which can include personal case references.
-  if (!portal && !authRoute && !api && !casePage && (req.method === "GET" || req.method === "HEAD")) {
+  if (!portal && !api && !casePage && (req.method === "GET" || req.method === "HEAD")) {
     return NextResponse.redirect(new URL("/", req.url), 308)
   }
   // Case links may be reopened from within an authenticated portal.
@@ -90,17 +77,6 @@ export async function proxy(req: NextRequest) {
   if (user) {
     const { data: role } = await supabase.rpc('get_my_role')
     const r = (role ?? 'customer') as Role
-
-    // logged in -> /login -> redirect to allowed next or home
-    if (pathname === '/login') {
-      const next = req.nextUrl.searchParams.get('next') || ''
-      const dest = next && isAllowedNext(r, next) ? next : roleHome(r)
-
-      const url = req.nextUrl.clone()
-      url.pathname = dest
-      url.search = ''
-      return NextResponse.redirect(url)
-    }
 
     // guards
     if (hasPrefixSegment(pathname, '/admin') && r !== 'admin') {

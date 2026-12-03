@@ -92,7 +92,7 @@
 .contact-band h2 { margin-top: 14px; }
 .band-details, .contact-methods { display: grid; justify-items: start; gap: 8px; }
 .contact-number { font-family: var(--serif); font-size: clamp(2.15rem,3.2vw,3.4rem); line-height: 1; }
-.band-email, .contact-methods a, .terms a, .legal-page a, .access-note a, .access-links a { text-decoration: underline; text-underline-offset: 4px; }
+.band-email, .contact-methods a, .terms a, .legal-page a { text-decoration: underline; text-underline-offset: 4px; }
 .band-details .button { margin-top: 14px; }
 .site-footer { padding-block: 34px 20px; background: white; }
 .footer-inner, .footer-inner nav, .colophon { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
@@ -130,12 +130,12 @@
 .form-error { color: #962e21; }
 .receipt h2, .access-card h2 { font-size: 2.3rem; margin-bottom: 15px; }
 .access-card { align-self: start; }
+.access-intro .button { margin-top: 21px; }
+.access-form :disabled { cursor: not-allowed; }
+.access-form input:disabled { background: #f4f6f7; }
 .access-form label { display: block; }
-.access-note { border-left: 3px solid #bc892c; padding: 10px 13px; background: #faf3e5; color: #493919; font-size: .93rem; line-height: 1.55; margin-bottom: 18px; }
-.access-links { font-size: .9rem; margin-top: 17px; }
+.advice-site .access-note { border-left: 3px solid #bc892c; padding: 10px 13px; background: #faf3e5; color: #493919; font-size: .93rem; line-height: 1.55; margin-bottom: 18px; }
 .access-card button:disabled { opacity: .6; cursor: default; }
-.access-form .password-field { display: flex; align-items: baseline; gap: 8px; }
-.password-field button { border: 0; background: none; font-size: .85rem; text-decoration: underline; cursor: pointer; }
 .legal-page { padding-block: 46px 70px; max-width: 78ch; }
 .legal-page h1 { font-size: clamp(2.65rem,5vw,4.9rem); overflow-wrap: anywhere; }
 .legal-page h2 { font-size: 1.85rem; margin-bottom: 8px; }
